@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroDash - Advanced Power Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Decor -->
+    <div class="bg-shape bg-teal"></div>
+    <div class="bg-shape bg-purple"></div>
+
+    <!-- Login View -->
+    <main id="login-view" class="view active">
+        <div class="glass-card login-card">
+            <div class="brand">
+                <span class="icon">⚡</span>
+                <h1>ElectroDash</h1>
+            </div>
+            <p class="subtitle">Enter your credentials to access the portal</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="board-select">Electricity Board</label>
+                    <select id="board-select" required>
+                        <option value="" disabled selected>Select your board</option>
+                        <option value="board1">National Power Grid</option>
+                        <option value="board2">State Electricity Corp</option>
+                        <option value="board3">Metro Power Supply</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="admin@electrodash.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In to Dashboard</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Dashboard View -->
+    <main id="dashboard-view" class="view">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <span class="icon">⚡</span>
+                <h2>ElectroDash</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><span class="nav-icon">📊</span> Overview</a>
+                <a href="#" class="nav-item"><span class="nav-icon">👥</span> Consumers</a>
+                <a href="#" class="nav-item"><span class="nav-icon">🔌</span> Consumption</a>
+                <a href="#" class="nav-item"><span class="nav-icon">💳</span> Payments</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-secondary">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <header class="glass-panel main-header">
+                <div>
+                    <h2 id="board-title">National Power Grid</h2>
+                    <p class="date-display" id="current-date">Date</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <span id="user-name">Admin User</span>
+                </div>
+            </header>
+
+            <div class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <h3>Total Consumers</h3>
+                    <div class="value">1.42M</div>
+                    <div class="trend positive">↑ 2.4% this month</div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h3>Total Consumption</h3>
+                    <div class="value">45.2 GWh</div>
+                    <div class="trend positive">↑ 5.1% this month</div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h3>Revenue Collected</h3>
+                    <div class="value">$12.8M</div>
+                    <div class="trend positive">↑ 8.3% this month</div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h3>Pending Payments</h3>
+                    <div class="value text-warning">$1.2M</div>
+                    <div class="trend negative">↓ 1.2% this month</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card glass-panel large">
+                    <h3>Power Consumption Overview (GWh)</h3>
+                    <div class="chart-container">
+                        <canvas id="consumptionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-panel">
+                    <h3>Payment Status</h3>
+                    <div class="chart-container">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-panel large">
+                    <h3>Consumer Demographics</h3>
+                    <div class="chart-container">
+                        <canvas id="consumerChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-panel">
+                    <h3>Revenue by Region</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
